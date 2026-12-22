@@ -10,11 +10,12 @@ import {
 	ProviderRegistry,
 	ToolRegistry,
 } from "@future-agi/omega-core";
+import { tirionPath } from "./host.js";
 import { digest, load, save } from "./store.js";
 
 export async function tirion(prompt: string) {
 	const { stdout } = await promisify(execFile)(
-		process.platform === "win32" ? "tirion.exe" : "tirion",
+		tirionPath,
 		[
 			"--deny-tool",
 			"*",

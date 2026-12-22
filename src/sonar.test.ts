@@ -11,7 +11,7 @@ test("Sonar snapshots require an exact full revision and a known gate result", (
 	const revision = "a".repeat(40);
 	const evidence = {
 		revision,
-		project: "fixture",
+		project: "Sachin-Bansal94_Last-Receipt",
 		analysis: "id",
 		checkedAt: "2026-01-01T00:00:00Z",
 	};
@@ -28,6 +28,7 @@ test("Sonar snapshots require an exact full revision and a known gate result", (
 			{},
 			{ revision, status: "OK" },
 			{ ...evidence, status: "NONE" },
+			{ ...evidence, project: "other", status: "OK" },
 		]) {
 			save(value);
 			assert.match(gate(revision), /^UNKNOWN/u);

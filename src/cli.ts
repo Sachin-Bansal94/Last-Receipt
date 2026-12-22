@@ -1,10 +1,12 @@
-import { execFileSync } from "node:child_process";
 import { existsSync, mkdtempSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { experiment, type Plan } from "./engine.js";
+import { revision as currentRevision } from "./host.js";
 import { buildId, caseDir, type State, shift } from "./shift.js";
 import { gate } from "./sonar.js";
 import { load, save } from "./store.js";
+
+import { supervise } from "./supervisor.js";
 
 async function main() {
 	const [command, id, index] = process.argv.slice(2);
@@ -14,6 +16,7 @@ async function main() {
 		/^(con|prn|aux|nul|com\d|lpt\d|sonar)$/i.test(id)
 	)
 		throw Error("Expected command and safe run ID");
+	if (command === "supervise") return supervise(index, id, process.argv[5]);
 	const root = join(".runs", id);
 	const state = () => load<State>(join(root, "state.json"));
 	if (command === "status") {
@@ -24,6 +27,10 @@ async function main() {
 			updated: s.updated,
 			gate: s.gate,
 			latest: s.events[0],
+			controller: s.controller,
+			resumes: s.resumes,
+			peakRssBytes: s.peakRssBytes,
+			activeSeconds: Math.floor(s.activeMs / 1000),
 		});
 		return;
 	}
@@ -51,15 +58,9 @@ async function main() {
 		if (!/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$/.test(preId))
 			throw Error("Invalid preflight ID");
 		const pre = load<State>(join(".runs", preId, "state.json"));
-		const clean =
-			execFileSync("git", ["status", "--porcelain"], {
-				encoding: "utf8",
-			}).trim() === "";
-		const revision = execFileSync("git", ["rev-parse", "HEAD"], {
-			encoding: "utf8",
-		}).trim();
+		const revision = currentRevision();
 		if (
-			!clean ||
+			revision.endsWith("-dirty") ||
 			pre.revision !== revision ||
 			pre.build !== buildId() ||
 			pre.mode !== "preflight" ||
@@ -81,6 +82,13 @@ async function main() {
 	)
 		throw Error("Confirm overnight resume");
 	let stop = false;
+	process.on("message", (message) => {
+		if (message === "stop") stop = true;
+	});
+	process.on("disconnect", () => {
+		stop = true;
+	});
+	process.channel?.unref();
 	process.on("SIGINT", () => {
 		stop = true;
 	});

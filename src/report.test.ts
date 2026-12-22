@@ -57,6 +57,10 @@ test("handover uses full counts rather than sample lengths and retains evidence"
 			assert.ok(text.includes(token), token);
 	}
 	assert.match(result.markdown, /Completed: 100/);
+	assert.match(
+		result.html,
+		/505 of 505 receipts observed · 1 missing · 1 duplicates. Hold for investigation/,
+	);
 	assert.match(result.markdown, /Missing: 1\n- Duplicates: 1/);
 	assert.match(result.dashboard, /Passed<\/dt><dd[^>]*>97</);
 });

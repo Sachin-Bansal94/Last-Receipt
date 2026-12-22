@@ -8,6 +8,7 @@ import {
 	OmegaRuntime,
 	ProviderRegistry,
 } from "@future-agi/omega-core";
+import { tirionPath } from "./dist/host.js";
 
 const [mode, dir] = process.argv.slice(2);
 if (!mode || mode === "live") {
@@ -37,7 +38,7 @@ if (!mode || mode === "live") {
 			assert.match(task, /cursor/);
 			const content = live
 				? execFileSync(
-						"tirion.exe",
+						tirionPath,
 						[
 							"--deny-tool",
 							"*",

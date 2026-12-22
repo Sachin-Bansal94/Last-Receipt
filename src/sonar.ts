@@ -23,7 +23,7 @@ export function gate(revision: string): string {
 	if (
 		!("project" in snapshot) ||
 		typeof snapshot.project !== "string" ||
-		!snapshot.project.trim() ||
+		snapshot.project !== "Sachin-Bansal94_Last-Receipt" ||
 		!("analysis" in snapshot) ||
 		typeof snapshot.analysis !== "string" ||
 		!snapshot.analysis.trim() ||

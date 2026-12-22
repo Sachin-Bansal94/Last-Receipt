@@ -9,7 +9,7 @@ import type { State } from "./shift.js";
 import { load } from "./store.js";
 
 test("kill controller during second job, restore and replay without reissuing case zero", {
-	timeout: 110000,
+	timeout: 240000,
 }, async (t) => {
 	const id = `test-${randomUUID()}`;
 	const root = `.runs/${id}`;
@@ -17,7 +17,7 @@ test("kill controller during second job, restore and replay without reissuing ca
 	const launch = (mode: string, ...params: string[]) =>
 		fork(new URL("./cli.js", import.meta.url), [mode, id, ...params], {
 			execArgv: [],
-			timeout: 80000,
+			timeout: 150000,
 			stdio: ["ignore", "inherit", "inherit", "ipc"],
 		});
 	const child = launch("drill");

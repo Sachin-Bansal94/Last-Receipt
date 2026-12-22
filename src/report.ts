@@ -193,11 +193,11 @@ ${refresh ? '<meta http-equiv="refresh" content="10">' : ""}
 <title>${title} · ${h(data.id)} · Last Receipt</title><style>${css}${dashboard ? `body{background:#090f17;color:#e4edf7}header{background:linear-gradient(130deg,#112734,#122038);border:1px solid #31505e}section{background:#101b28;border-color:#233547}dt,time,footer,header p{color:#a5b8cb}a,nav strong:before,dd{color:#61e5c3}.warn,header small{color:#ffc176}li{border-color:#263549}code,time,dd{font-family:Consolas,monospace}` : ""}</style></head>
 <body><main><nav><strong>Last Receipt</strong><div><a href="${dashboard ? "report.html" : "index.html"}">${dashboard ? "Morning report" : "Dashboard"}</a><a href="report.md">Markdown</a><a href="events.jsonl">Event log</a></div></nav>
 <header><div class="row"><small>${refresh ? "● Live · refreshes every 10s" : "Snapshot"} · ${h(data.id)}</small><b>${h(data.status)}</b></div>
-<h1>${title}</h1><div class="row"><span>Elapsed / target</span><code>${timing}</code></div>
+<h1>${title}</h1><p>${h(data.observed)} of ${h(data.expected)} receipts observed · ${h(data.missing)} missing · ${h(data.duplicates)} duplicates. ${data.anomalies || data.inconclusive ? "Hold for investigation." : "See the separate quality gate below."}</p><div class="row"><span>Elapsed / target</span><code>${timing}</code></div>
 <progress aria-label="Elapsed time against target" max="100" value="${progress}"></progress>
 <div class="row"><p>Started ${h(data.started)}</p><p>Updated ${h(data.updated)}</p></div></header>
 <div class="grid">${cards}</div>
-<section><h2>Quality gate · ${h(data.gate)}</h2>Revision <code>${h(data.revision)}</code></section>
+<section><h2>Quality gate · ${h(data.gate)}</h2><a href="https://sonarcloud.io/project/overview?id=Sachin-Bansal94_Last-Receipt">Cloud dashboard ↗</a><br>Revision <code>${h(data.revision)}</code></section>
 ${lists}<footer>Case and event lists are samples. Totals cover the full run.<a href="events.jsonl">Full event log ↗</a></footer></main></body></html>`;
 	}
 	const markdown =

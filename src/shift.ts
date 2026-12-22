@@ -1,8 +1,8 @@
-import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, readFileSync, statfsSync } from "node:fs";
 import { join } from "node:path";
 import { crew, select } from "./agents.js";
 import { boundaries, experiment, type Plan, type Result } from "./engine.js";
+import { revision as currentRevision } from "./host.js";
 import { budgeted, tirion, workflow } from "./omega.js";
 import { render, type Snapshot } from "./report.js";
 import { gate } from "./sonar.js";
@@ -27,6 +27,8 @@ export type State = Snapshot & {
 	reviewed: boolean;
 	mode: string;
 	activeMs: number;
+	controller?: number;
+	peakRssBytes?: number;
 };
 export function buildId() {
 	return digest(
@@ -38,6 +40,8 @@ export function buildId() {
 			"shift",
 			"store",
 			"cli",
+			"supervisor",
+			"host",
 			"sonar",
 			"report",
 		]
@@ -53,13 +57,7 @@ export function buildId() {
 	);
 }
 function create(id: string, mode: string): State {
-	const head = execFileSync("git", ["rev-parse", "HEAD"], {
-		encoding: "utf8",
-	}).trim();
-	const dirty = execFileSync("git", ["status", "--porcelain"], {
-		encoding: "utf8",
-	}).trim();
-	const revision = dirty ? `${head}-dirty` : head;
+	const revision = currentRevision();
 	const budget = Number(process.env.LAST_RECEIPT_CALLS ?? 3);
 	if (!Number.isInteger(budget) || budget < 0 || budget > 16)
 		throw Error("Invalid call budget");
@@ -208,6 +206,7 @@ async function executeShift(
 	};
 	const commit = () => {
 		s.updated = now();
+		s.peakRssBytes = Math.max(s.peakRssBytes ?? 0, process.memoryUsage.rss());
 		const current = performance.now();
 		s.activeMs += current - tick;
 		tick = current;
@@ -220,6 +219,7 @@ async function executeShift(
 			"Controller restarted. Wall time includes downtime; check log continuity.",
 		);
 	}
+	s.controller = process.pid;
 	s.status = "Running";
 	s.live = true;
 	observe(`Controller ${mode} PID ${process.pid} • ${s.mode} • ${s.revision}`);

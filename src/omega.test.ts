@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { budgeted, workflow } from "./omega.js";
-import { bounded, lock } from "./store.js";
+import { bounded, digest, load, lock } from "./store.js";
 
 function temp(t: test.TestContext) {
 	const dir = mkdtempSync(join(tmpdir(), "receipt-"));
@@ -54,6 +54,21 @@ test("failed model dispatch cannot be repeated or exceed cap", async (t) => {
 	await assert.rejects(ask("one"), /unavailable/);
 	await assert.rejects(ask("one"), /Unknown/);
 	await assert.rejects(ask("two"), /budget/);
+	assert.equal(calls, 1);
+});
+test("quota refusal is persisted and not redispatched on restart", async (t) => {
+	const dir = temp(t);
+	let calls = 0;
+	const limited = async () => {
+		calls++;
+		throw Error("Model quota reached; dispatch held");
+	};
+	await assert.rejects(budgeted(dir, 3, limited)("quota"), /quota/);
+	const hold = load<{ reason: string }>(
+		join(dir, "requests", `${digest("quota")}.held`),
+	);
+	assert.equal(hold.reason, "rate limited");
+	await assert.rejects(budgeted(dir, 3, limited)("quota"), /Unknown/);
 	assert.equal(calls, 1);
 });
 test("exclusive lease and durable exhaustion", async (t) => {
