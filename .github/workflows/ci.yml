@@ -1,0 +1,93 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  REVISION: ${{ github.event.pull_request.head.sha || github.sha }}
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.REVISION }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+
+  sonar:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      SONAR_HOST_URL: https://sonarcloud.io
+      PROJECT: ${{ vars.SONAR_PROJECT_KEY }}
+      ORGANIZATION: sachin-bansal94
+    steps:
+      - name: Require SonarQube Cloud configuration
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          if [[ -z "$SONAR_TOKEN" || -z "$PROJECT" || -z "$ORGANIZATION" ]]; then
+            echo '::error::SonarQube Cloud not configured or secret unavailable; gate pending.'
+            exit 1
+          fi
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ env.REVISION }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: SonarSource/sonarqube-scan-action@v6
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >-
+            -Dsonar.organization=sachin-bansal94
+            -Dsonar.projectKey=${{ vars.SONAR_PROJECT_KEY }}
+            -Dsonar.scm.revision=${{ env.REVISION }}
+      - name: Wait for this analysis, not the latest project result
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          set -euo pipefail
+          api() {
+            curl --fail --silent --show-error --max-time 15 -H "Authorization: Bearer $SONAR_TOKEN" \
+              --get "$SONAR_HOST_URL/api/$1" --data-urlencode "$2"
+          }
+          task=$(sed -n 's/^ceTaskId=//p' .scannerwork/report-task.txt)
+          test -n "$task"
+          for attempt in {1..60}; do
+            result=$(api ce/task "id=$task")
+            case $(jq -er '.task.status' <<< "$result") in
+              SUCCESS) break ;;
+              PENDING|IN_PROGRESS) sleep 5 ;;
+              *) echo '::error::Analysis unavailable'; exit 1 ;;
+            esac
+          done
+          analysis=$(jq -er '.task.analysisId' <<< "$result")
+          gate=$(api qualitygates/project_status "analysisId=$analysis" | jq -er '.projectStatus.status')
+          jq -n --arg revision "$REVISION" --arg project "$PROJECT" --arg analysis "$analysis" \
+            --arg status "$gate" '{revision:$revision,project:$project,analysis:$analysis,status:$status,checkedAt:(now|todate)}' \
+            > "$RUNNER_TEMP/sonar.json"
+          echo "SonarQube Cloud: $gate ($REVISION)"
+          test "$gate" = OK
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: sonar-${{ env.REVISION }}
+          path: ${{ runner.temp }}/sonar.json
+          if-no-files-found: warn
