@@ -41,6 +41,7 @@ export function buildId() {
 			"store",
 			"cli",
 			"supervisor",
+			"readiness",
 			"host",
 			"sonar",
 			"report",

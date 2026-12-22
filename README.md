@@ -11,7 +11,7 @@ The included job indexes words in this repository's architecture document. The s
 Use Git and Node 24.14+ in a local checkout with at least one commit. Run from the repository root. IDs must be new for each start.
 
 ```powershell
-npm ci
+npm ci --ignore-scripts
 npm run lint
 npm run typecheck
 npm test
@@ -37,6 +37,10 @@ The probe kills its own worker, not the target, and restores an actual Omega che
 - A controller lock, checksummed state, per-phase receipts and persisted Omega callbacks let a fresh process reuse completed work. Only the owned target child is interrupted. A crash inside a phase can require another attempt. A model dispatch with an uncertain outcome is held for review, not retried automatically.
 - A dashboard (`index.html`), morning reports (`report.html`, `report.md`), UTC event stream (`events.jsonl`), case artifacts, `regression.diff` and `regression-result.json` live under `.runs/<id>/`. Private by default. Review before exporting any evidence. Dashboard refreshes on a timer while the saved state is live; verify timestamp freshness.
 - GitHub Actions checks the exact revision using SonarQube Cloud; the local snapshot is neither a live query nor permission to merge. No automatic push, publication, scheduler or external notification.
+
+## Automatic recovery
+
+`node dist/cli.js supervise local02 drill` runs the offline drill with an owning parent and up to two automatic restarts. `node dist/cli.js status local02` reports the last persisted controller PID, sampled peak controller RSS, active seconds and resume count. The supervisor is not a reboot service. See the runbook for the Windows thread-scoped power request, preflight and approval requirements. Windows executable locations are pinned to Git under `C:\Program Files\Git\cmd` and Tirion under the current user's `AppData\Local\Programs\tirion`; other installations need a reviewed change to `src/host.ts`. Build before running the probe.
 
 ## Operator guides
 

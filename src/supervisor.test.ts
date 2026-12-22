@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
-import type { ChildProcess } from "node:child_process";
+import { type ChildProcess, execFileSync } from "node:child_process";
 import { randomUUID } from "node:crypto";
 import { existsSync, readFileSync, rmSync } from "node:fs";
 import test from "node:test";
 import { setTimeout as delay } from "node:timers/promises";
+import { fileURLToPath } from "node:url";
 import { select } from "./agents.js";
 import { boundaries } from "./engine.js";
 import { overnight, type State } from "./shift.js";
@@ -48,6 +49,36 @@ test("supervisor automatically restores an interrupted controller once", {
 		s.completed,
 		s.observed,
 	);
+});
+
+test("supervisor rejects invalid operations and stops an active drill without restarting it", async (t) => {
+	const id = `pause-${randomUUID()}`;
+	const root = `.runs/${id}`;
+	t.after(() => rmSync(root, { recursive: true, force: true, maxRetries: 3 }));
+	await assert.rejects(supervise("invalid", id, undefined), /Invalid/);
+	await assert.rejects(supervise("drill", "../bad", undefined), /Invalid/);
+	let starts = 0;
+	const run = supervise("drill", id, undefined, () => {
+		starts++;
+	});
+	const until = Date.now() + 60000;
+	while (!existsSync(`${root}/cases/0/job/control.json`) && Date.now() < until)
+		await delay(15);
+	process.emit("SIGINT", "SIGINT");
+	await run;
+	assert.equal(starts, 1);
+	const state = load<State>(`${root}/state.json`);
+	assert.equal(state.status, "Paused");
+	assert.equal(state.live, false);
+	assert.ok((state.peakRssBytes ?? 0) > 0);
+	const status = execFileSync(
+		process.execPath,
+		[fileURLToPath(new URL("./cli.js", import.meta.url)), "status", id],
+		{ encoding: "utf8", timeout: 60000 },
+	);
+	assert.match(status, /Paused/);
+	assert.match(status, /peakRssBytes/);
+	await assert.rejects(supervise("drill", id, undefined), /No resumable/);
 });
 
 test("seven hours of configured work has distinct seeds and reachable checkpoints", () => {

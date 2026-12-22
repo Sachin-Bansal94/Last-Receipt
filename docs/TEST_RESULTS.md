@@ -1,5 +1,16 @@
 # Verification ledger · 22 Dec 2026
 
+## Phase 3 — supervised build
+
+`npm ci --ignore-scripts` installed 63 packages, zero audit findings. `npm run lint` passed with six informational suggestions; `npm run typecheck` passed. `npm run coverage` ran `npm run build` and the entire Node suite: **25 passed, zero failed or skipped**. Local c8: 94.68% lines/statements, 85.28% branches, 96.77% functions. No gate conditions changed. Cloud uses its own coverage calculation.
+
+- Manual controller kill 8788 → 4168; automatic recovery 23824 → 1676. Each finished 20 cases and reconciled 368 receipts; the original first case and second control remained byte-identical. The supervisor test additionally checks a single commit event for case zero. Signal handling paused instead of respawning. A simulated quota rejection persisted a hold and a fresh client did not repeat the request.
+- The planning test enumerated 100,000 seeds across all 116 size/boundary pairs, positions inside each 4–32 record window and 25,200,000 ms target. Seeds can select overlapping inputs. These were plan validations, not 100,000 physical crashes.
+- Offline pilot `node dist/cli.js supervise resources-1797941556050 drill`: 20 actual cases, five per boundary, 368 receipts, 72.043 s including startup, 294,499 bytes across 166 files. Based on active intervals the extrapolation was ~161 MiB logical data per seven hours, not allocation or a guarantee. Disk free ~132 GiB at measurement. ` .\scripts\awake.ps1 -RunId awake01 -Mode drill` completed 20 cases with sampled controller peak RSS 344,510,464 bytes, excluding children. The thread request returned successfully; no long idle test or overnight run was performed.
+- Chrome at 762×484 showed the dark dashboard and linked light report with readable headings, navigation and matching counts. The final text adds reconciliation to the header. The pilot did not prove live updates over seven hours.
+
+## Phase 2 — historical baseline
+
 Windows, Node 24.14.1. Commands run at repository root. This is a results summary, not a substitute for original unattended logs.
 
 |Command|Observed result|

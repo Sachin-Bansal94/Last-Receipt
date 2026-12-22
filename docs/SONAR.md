@@ -1,6 +1,6 @@
 # SonarQube Cloud evidence
 
-This is configuration, not a completed analysis. No Cloud access is needed for `npm ci`, `npm run lint`, `npm run typecheck` or `npm test` (build included). Use Node 24.14 or newer in the 24 series.
+[Last Receipt](https://sonarcloud.io/project/overview?id=Sachin-Bansal94_Last-Receipt) uses token-based CI analysis. The first successful scanner submission from the hardened workflow had a red gate: new coverage 78.4% against 80%. See the latest revision-specific Actions artifact for the current result. No Cloud access is needed for `npm ci`, `npm run lint`, `npm run typecheck` or `npm test` (build included). Use Node 24.14 or newer in the 24 series.
 
 ## Before enabling CI analysis
 
@@ -21,4 +21,4 @@ The JSON contains `revision` (full lowercase Git SHA), `project`, `analysis` (Cl
 - **PASS** — matching evidence with `OK`.
 - **UNKNOWN** — unreadable, malformed, incomplete, unrecognized or wrong-SHA evidence.
 
-This ignored file is editable, not signed or live. The reader checks shape and revision, not provenance, project identity, freshness or uncommitted changes. Do not use it to authorize a merge. Recheck the live gate for the latest candidate and again for final `main`; never reuse a green result from another revision. Keep actual issue links and reviewed fixes alongside the run record.
+This ignored file is editable, not signed or live. The reader checks shape, exact revision and `Sachin-Bansal94_Last-Receipt`, not provenance or freshness. A dirty checkout cannot pass overnight admission. Do not use it to authorize a merge. Recheck the live gate for the latest candidate and again for final `main`; never reuse a green result from another revision. Keep actual issue links and reviewed fixes alongside the run record.

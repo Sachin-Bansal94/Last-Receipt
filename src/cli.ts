@@ -2,10 +2,10 @@ import { existsSync, mkdtempSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { experiment, type Plan } from "./engine.js";
 import { revision as currentRevision } from "./host.js";
+import { requireReady } from "./readiness.js";
 import { buildId, caseDir, type State, shift } from "./shift.js";
 import { gate } from "./sonar.js";
 import { load, save } from "./store.js";
-
 import { supervise } from "./supervisor.js";
 
 async function main() {
@@ -59,17 +59,13 @@ async function main() {
 			throw Error("Invalid preflight ID");
 		const pre = load<State>(join(".runs", preId, "state.json"));
 		const revision = currentRevision();
-		if (
-			revision.endsWith("-dirty") ||
-			pre.revision !== revision ||
-			pre.build !== buildId() ||
-			pre.mode !== "preflight" ||
-			!pre.reviewed ||
-			pre.passed !== 4 ||
-			!gate(revision).startsWith("PASS") ||
-			Number(process.env.LAST_RECEIPT_CALLS ?? 3) < 3
-		)
-			throw Error("Preflight, clean revision, budget or gate missing");
+		requireReady(
+			pre,
+			revision,
+			buildId(),
+			gate(revision),
+			Number(process.env.LAST_RECEIPT_CALLS ?? 3),
+		);
 	}
 	if (!["preflight", "overnight", "drill", "resume"].includes(command))
 		throw Error("Use preflight, drill, overnight, resume, replay or status");
