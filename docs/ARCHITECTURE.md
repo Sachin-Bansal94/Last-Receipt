@@ -1,4 +1,14 @@
-# Last Receipt · proposed MVP, not implemented
+# Last Receipt · implemented design and original proposal
+
+## Phase 2 implementation (supersedes proposals below)
+
+`cli.ts` checks run identities, preflight and approval flags. `shift.ts` acquires an exclusive Node SQLite transaction as a process lock; the actual records are checksummed JSON envelopes written via flushed temporary files and same-directory rename. Build ID covers compiled modules, target input and lockfile. Each run keeps a bounded snapshot plus append-only UTC JSONL observations. `state.json` is the authoritative completed prefix, not a count of log messages. A crash may leave duplicate observations or partial final log lines. Treat case indices as unique. No claim of tamper resistance or power-loss durability.
+
+`omega.ts` registers a real text provider invoking tool-disabled headless Tirion for individual Omega agent graphs. Scout ranks the fixed boundaries and identifies an invariant. A deterministic scheduler cycles the ranking and varies seed, size and position without sleeping. Each Omega audit tool calls `experiment` with phase receipts; `onCheckpoint` saves the latest successful graph state, `resume` restores it. Tool output hashes bind case results. A process loss before the first Omega checkpoint retries the in-flight node only, reusing completed phase files. Agent request intents guard ambiguous outcomes. The Examiner reviews the first discrepancy or a clean control case at close. Repair proposes a constrained declarative regression, never arbitrary executable code; a fresh isolated replay decides its status. Model calls are not repeated per case. The Sonar snapshot informs prompts and gates launch; there is no automatic merge or live Sonar issue feed.
+
+The real subject is now a repository-document word index, **not** the proposed reporting job. See [adapter](ADAPTER.md). This keeps comparison independent of the morning renderer. Dashboard and both reports refresh at commit points. The controller checks for cooperative interruption between cases, with explicit manual restart, no external scheduler or always-on supervisor. Seven hours uses accumulated process monotonic intervals; it does not certify six consecutive unattended hours. See [runbook](OVERNIGHT_RUNBOOK.md) for limits. The earlier plan below is retained for design history only.
+
+## Phase 1 — proposed MVP, not a statement of current features
 
 **Morning question:** If last night's job stopped after writing a result but before recording progress, would we lose it, count it twice, or recover cleanly? Give the maintainer a replayable answer, not a confidence score.
 

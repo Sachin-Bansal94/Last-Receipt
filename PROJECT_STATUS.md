@@ -1,4 +1,10 @@
-# Night Shift 2026 — Phase 1 review
+# Night Shift 2026 — Last Receipt approved
+
+**Phase 2 local build, Dec 22.** Core Windows execution, real Tirion handoff, Omega resume, controller interruption, deterministic verification, CI configuration, dashboard and reports implemented. 20 automated tests passed. Pilot reconciled 16/16 receipts. No seven-hour run, public push, Cloud result or submission yet. The original plan is preserved below; see [current architecture](docs/ARCHITECTURE.md), [evidence](docs/INTEGRATION_EVIDENCE.md), [verification](docs/TEST_RESULTS.md), [runbook](docs/OVERNIGHT_RUNBOOK.md) and [release checklist](docs/SUBMISSION_CHECKLIST.md).
+
+**Next:** approve first publication separately; confirm project key, configure CI, verify real gate, repeat preflight on the approved clean build, then explicitly authorize launch. Do not count development tests toward the six-hour requirement.
+
+## Archived Phase 1 review
 
 **Decision pending: recommend Last Receipt.** Use an Omega team to interrupt a disposable copy of a real incremental reporting job, restart it and prove whether any result went missing or was counted twice. Tirion builds it and drafts every change; SonarQube evidence determines whether a change can advance. The team's own morning handover is the first job under test. No application built, run scheduled, Cloud project created, code pushed or prizes claimed.
 
