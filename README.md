@@ -16,7 +16,7 @@ An indexer saves a word, then dies before advancing its cursor. A retry can coun
 
 **Morning decision:** review [one regression test](evidence/night01/regression.diff), not a source fix. Its [fresh replay passed](evidence/night01/regression-result.json). No changes were merged automatically.
 
-[Original morning report](evidence/night01/report.md) · [Hourly activity](evidence/night01/audit.json) · [Case 0](evidence/night01/cases/0/result.json) · [Audit and checksums](docs/EVIDENCE_MANIFEST.md) · [SonarQube](https://sonarcloud.io/project/overview?id=Sachin-Bansal94_Last-Receipt)
+[Morning report](docs/MORNING_REPORT.md) · [Hourly activity](evidence/night01/audit.json) · [Case 0](evidence/night01/cases/0/result.json) · [Audit and checksums](docs/EVIDENCE_MANIFEST.md) · [SonarQube](https://sonarcloud.io/project/overview?id=Sachin-Bansal94_Last-Receipt)
 
 **[Download the night01 evidence](https://github.com/Sachin-Bansal94/Last-Receipt/releases/tag/night01)** · [331,782 UTC events](https://github.com/Sachin-Bansal94/Last-Receipt/releases/download/night01/events.jsonl.gz) · [27,647 case results](https://github.com/Sachin-Bansal94/Last-Receipt/releases/download/night01/results.jsonl.gz) · [221,200 original file hashes](https://github.com/Sachin-Bansal94/Last-Receipt/releases/download/night01/original.sha256.gz) · [SHA-256 checksums](https://github.com/Sachin-Bansal94/Last-Receipt/releases/download/night01/RELEASE.sha256)
 
@@ -51,7 +51,7 @@ The included job indexes words in this repository's architecture document. The s
 
 ![Morning handoff derived from the audited run](evidence/night01/morning.png)
 
-Open [morning.html](evidence/night01/morning.html) locally after cloning. Compare the [original report screenshot](evidence/night01/report.png). The overnight run killed target processes, not its controller. The [separate supervised drill](docs/DEMO_RECORDING_GUIDE.md) demonstrates automatic controller replacement. Neither proves power-loss durability or safe retries against external services.
+[Read the morning report online](docs/MORNING_REPORT.md). For offline HTML, restore the downloads per the [manifest](docs/EVIDENCE_MANIFEST.md) first. Compare the [original report screenshot](evidence/night01/report.png). The overnight run killed target processes, not its controller. The [separate supervised drill](docs/DEMO_RECORDING_GUIDE.md) demonstrates automatic controller replacement. Neither proves power-loss durability or safe retries against external services.
 
 ## Try it on Windows
 

@@ -20,7 +20,7 @@
 
 **Overnight CI:** https://github.com/Sachin-Bansal94/Last-Receipt/actions/runs/51058492008
 
-**Run and report:** [Evidence manifest](EVIDENCE_MANIFEST.md) · [Original report](https://github.com/Sachin-Bansal94/Last-Receipt/blob/main/evidence/night01/report.md) · [Hourly audit](https://github.com/Sachin-Bansal94/Last-Receipt/blob/main/evidence/night01/audit.json).
+**Run and report:** [Evidence manifest](EVIDENCE_MANIFEST.md) · [Morning report for judges](MORNING_REPORT.md) · [Hourly audit](https://github.com/Sachin-Bansal94/Last-Receipt/blob/main/evidence/night01/audit.json).
 
 **Public evidence URL:** https://github.com/Sachin-Bansal94/Last-Receipt/releases/tag/night01
 
