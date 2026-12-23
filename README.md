@@ -18,7 +18,9 @@ An indexer saves a word, then dies before advancing its cursor. A retry can coun
 
 [Original morning report](evidence/night01/report.md) · [Hourly activity](evidence/night01/audit.json) · [Case 0](evidence/night01/cases/0/result.json) · [Audit and checksums](docs/EVIDENCE_MANIFEST.md) · [SonarQube](https://sonarcloud.io/project/overview?id=Sachin-Bansal94_Last-Receipt)
 
-**Downloads pending:** the full UTC log, all case results and the original inventory are separate from this checkout. [Compressed file checksums](evidence/night01/RELEASE.sha256) are available now.
+**[Download the night01 evidence](https://github.com/Sachin-Bansal94/Last-Receipt/releases/tag/night01)** · [331,782 UTC events](https://github.com/Sachin-Bansal94/Last-Receipt/releases/download/night01/events.jsonl.gz) · [27,647 case results](https://github.com/Sachin-Bansal94/Last-Receipt/releases/download/night01/results.jsonl.gz) · [221,200 original file hashes](https://github.com/Sachin-Bansal94/Last-Receipt/releases/download/night01/original.sha256.gz) · [SHA-256 checksums](https://github.com/Sachin-Bansal94/Last-Receipt/releases/download/night01/RELEASE.sha256)
+
+The release tag pins the tested code (`7353712`). Use this branch for the reports. Follow the [download and verification steps](docs/EVIDENCE_MANIFEST.md) to make the original dashboard’s local log links work.
 
 ![Completed dashboard, night01](evidence/night01/index.png)
 

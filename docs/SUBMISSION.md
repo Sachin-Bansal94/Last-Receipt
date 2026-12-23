@@ -20,6 +20,10 @@
 
 **Overnight CI:** https://github.com/Sachin-Bansal94/Last-Receipt/actions/runs/51058492008
 
-**Run and report:** [Evidence manifest](EVIDENCE_MANIFEST.md) · [Original report](https://github.com/Sachin-Bansal94/Last-Receipt/blob/main/evidence/night01/report.md) · [Hourly audit](https://github.com/Sachin-Bansal94/Last-Receipt/blob/main/evidence/night01/audit.json). Do not submit until the separate full log is publicly downloadable and verified signed out.
+**Run and report:** [Evidence manifest](EVIDENCE_MANIFEST.md) · [Original report](https://github.com/Sachin-Bansal94/Last-Receipt/blob/main/evidence/night01/report.md) · [Hourly audit](https://github.com/Sachin-Bansal94/Last-Receipt/blob/main/evidence/night01/audit.json).
+
+**Public evidence URL:** https://github.com/Sachin-Bansal94/Last-Receipt/releases/tag/night01
+
+**Direct downloads:** [Complete timestamped log](https://github.com/Sachin-Bansal94/Last-Receipt/releases/download/night01/events.jsonl.gz) · [Experiment results](https://github.com/Sachin-Bansal94/Last-Receipt/releases/download/night01/results.jsonl.gz) · [Original file inventory](https://github.com/Sachin-Bansal94/Last-Receipt/releases/download/night01/original.sha256.gz) · [Checksums](https://github.com/Sachin-Bansal94/Last-Receipt/releases/download/night01/RELEASE.sha256). All four downloads verified without sign-in.
 
 **Video:** Add the signed-out playable link after recording. **Feedback:** Complete the actual form using [draft](FEEDBACK_DRAFT.md). **Team:** Owner supplies registered details and confirms eligibility, own equipment/data, project creation dates and unattended interval. Review the [checklist](SUBMISSION_CHECKLIST.md) before sending.

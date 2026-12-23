@@ -1,6 +1,6 @@
 # Night Shift 2026 — Last Receipt approved
 
-**Phase 4 · Dec 23.** [Audited night01](docs/EVIDENCE_MANIFEST.md) at `73537121d6e87e30e20d9a55aaf36a90c0bd1fb5`: 27,647 passes, 497,583 matched receipts, zero controller resumes. Separate [supervised drill](docs/DEMO_RECORDING_GUIDE.md): 20 commits, 368 matched receipts, one automatic resume. Presentation work does not change the tested application. The large downloads are separate from the lightweight Git history. Final main gate, video, feedback and manual submission are tracked on the [current checklist](docs/SUBMISSION_CHECKLIST.md).
+**Phase 4 · Dec 23.** [Audited night01](docs/EVIDENCE_MANIFEST.md) at `73537121d6e87e30e20d9a55aaf36a90c0bd1fb5`: 27,647 passes, 497,583 matched receipts, zero controller resumes. Separate [supervised drill](docs/DEMO_RECORDING_GUIDE.md): 20 commits, 368 matched receipts, one automatic resume. Presentation work does not change the tested application. All four [night01 release](https://github.com/Sachin-Bansal94/Last-Receipt/releases/tag/night01) downloads were verified anonymously: [events](https://github.com/Sachin-Bansal94/Last-Receipt/releases/download/night01/events.jsonl.gz), [results](https://github.com/Sachin-Bansal94/Last-Receipt/releases/download/night01/results.jsonl.gz), [original hashes](https://github.com/Sachin-Bansal94/Last-Receipt/releases/download/night01/original.sha256.gz) and [release digests](https://github.com/Sachin-Bansal94/Last-Receipt/releases/download/night01/RELEASE.sha256). Final main gate, video, feedback and manual submission are tracked on the [current checklist](docs/SUBMISSION_CHECKLIST.md).
 
 ## Historical milestones and planning notes (not current instructions)
 
@@ -37,7 +37,7 @@
 
 If delayed, move the first shift later rather than drop validation. A 14:00 Dec 23 start leaves seven hours plus 2h59 for finalization. 17:59 is the mathematical six-hour boundary with **zero** submission margin, not a viable plan. If no valid window remains, report nonqualification honestly.
 
-## Test and evidence plan — all pending
+## Historical test and evidence plan
 
 |Check|Pass condition and retained proof|
 |---|---|
@@ -75,7 +75,7 @@ Use a **separate real run**, not simulation or edited logs. Document exact teste
 |Privacy or publication error / low × critical|Unreviewed output or private link → reviewer blocks release, sanitizes derived copy, records omissions, checks public access.|
 |Deadline slip / high × high|Integration milestone missed → lead cuts optional features, protects real run and upload margin; no staged fallback.|
 
-## Submission checklist
+## Archived planning checklist — see [current status](docs/SUBMISSION_CHECKLIST.md)
 
 - [ ] All members registered, one team each, ≤4, personal assets and equipment, event-created work and project; Code of Conduct followed.
 - [ ] Public GitHub repo, open-source license, README with exact Windows setup, prerequisites, auth boundaries, commands, architecture, other tools, costs, limitations and judge restart instructions. No secrets or private checkpoints in Git/history.

@@ -12,6 +12,7 @@
 - [x] [Audit](EVIDENCE_MANIFEST.md) and full UTC log prepared; independent [automatic restart drill](DEMO_RECORDING_GUIDE.md) passed.
 - [x] Owner approved the public subset and incremental publication. Keep `.runs/` private.
 - [ ] Owner confirms no intervention during the qualifying interval.
-- [ ] Verify unchanged gate on final main, compare downloadable checksums from a clean clone and copy permanent links into [submission](SUBMISSION.md).
+- [x] Verified [release](https://github.com/Sachin-Bansal94/Last-Receipt/releases/tag/night01) tag at the tested SHA and anonymously downloaded [events](https://github.com/Sachin-Bansal94/Last-Receipt/releases/download/night01/events.jsonl.gz), [results](https://github.com/Sachin-Bansal94/Last-Receipt/releases/download/night01/results.jsonl.gz), [inventory](https://github.com/Sachin-Bansal94/Last-Receipt/releases/download/night01/original.sha256.gz) and [checksums](https://github.com/Sachin-Bansal94/Last-Receipt/releases/download/night01/RELEASE.sha256). Verified hashes and counts; links included in [submission](SUBMISSION.md).
+- [ ] At submission time, confirm the latest `main` still has a passing Actions run and unchanged SonarQube gate.
 - [ ] Record ≤3 minutes: actual Tirion build, Omega handoffs, no-touch timeline, supervised [plug test](DEMO_RECORDING_GUIDE.md), unchanged receipts, gate and morning verdict. Separate experimental kills from infrastructure interruption. No reenactments.
 - [ ] Verify public repository, log, report, video and Cloud links signed out. Fill Tirion/Omega feedback form. Submit on WeMakeDevs and retain confirmation. Social bonus optional.

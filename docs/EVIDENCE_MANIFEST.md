@@ -26,11 +26,20 @@ Clone the [repository](https://github.com/Sachin-Bansal94/Last-Receipt) or downl
 - [Sonar snapshot](../evidence/night01/sonar.json) from outside the run folder: analysis `69de42bb-a453-409e-a30b-00f1c878ee47`, OK at 12:35:05 UTC. [Successful Actions run](https://github.com/Sachin-Bansal94/Last-Receipt/actions/runs/51058492008) · [Cloud project](https://sonarcloud.io/project/overview?id=Sachin-Bansal94_Last-Receipt). This is not a gate for subsequent commits.
 - Original inventory (`original.sha256.gz`): SHA-256 for all 221,200 original files, relative to `.runs/night01/`. Uncompressed inventory SHA-256 `79cb44ee3dfa1502a4262984e3fae16c199de79f71da6b7e9df3471601229a3d`. [Package checksums](../evidence/night01/SHA256SUMS) cover every exported file except the checksum list itself. Hashes detect changes, not authorship.
 
-No edits or redactions to copied originals. Credential, email and local-path pattern scan plus review of role content and report surfaces; not a guarantee against all sensitive content. Operational PIDs, timestamps, public project identity and case IDs retained. Private state, request journal, lock and unsampled job directories stay local. The aggregate is sufficient to recount outcomes, not to reconstruct every intermediate file. **Pending publication:** three compressed files are prepared for a separate `night01` GitHub Release. The [release digests](../evidence/night01/RELEASE.sha256) cover the three compressed downloads. The [original package manifest](../evidence/night01/SHA256SUMS) covers all 120 files after restoring the uncompressed log, including both other gzip files. The original report links intentionally use local filenames; restore these downloads before opening the HTML offline.
+No edits or redactions to copied originals. Credential, email and local-path pattern scan plus review of role content and report surfaces; not a guarantee against all sensitive content. Operational PIDs, timestamps, public project identity and case IDs retained. Private state, request journal, lock and unsampled job directories stay local. The aggregate is sufficient to recount outcomes, not to reconstruct every intermediate file. The [night01 release](https://github.com/Sachin-Bansal94/Last-Receipt/releases/tag/night01) points to the tested revision, not the later documentation commits. All four attachments were downloaded anonymously. The checksums matched the local copies and the decompressed event stream matched the original byte for byte. The [release digests](../evidence/night01/RELEASE.sha256) cover the three compressed downloads. The [original package manifest](../evidence/night01/SHA256SUMS) covers all 120 files after restoring the uncompressed log, including both other gzip files. The original report links intentionally use local filenames; restore these downloads before opening the HTML offline.
 
 ## Verify from a fresh clone (PowerShell)
 
-Download the three `.gz` assets into `evidence/night01/`. Keep `original.sha256.gz` and `results.jsonl.gz` compressed. These commands verify the downloads before extracting the log and refuse to replace a different file. They never touch `.runs/`.
+Use a clone of `main`, not the release source ZIP. Download these files into `evidence/night01/`:
+
+| Attachment | Bytes | Verified contents |
+|---|---:|---|
+| [events.jsonl.gz](https://github.com/Sachin-Bansal94/Last-Receipt/releases/download/night01/events.jsonl.gz) | 3,297,248 | 331,782 UTC events |
+| [results.jsonl.gz](https://github.com/Sachin-Bansal94/Last-Receipt/releases/download/night01/results.jsonl.gz) | 2,854,002 | 27,647 experiments, 497,583 observed receipts |
+| [original.sha256.gz](https://github.com/Sachin-Bansal94/Last-Receipt/releases/download/night01/original.sha256.gz) | 7,876,537 | 221,200 unique original paths |
+| [RELEASE.sha256](https://github.com/Sachin-Bansal94/Last-Receipt/releases/download/night01/RELEASE.sha256) | 250 | Identical to the tracked digest list; no need to overwrite it |
+
+Run from the repository root. Keep `original.sha256.gz` and `results.jsonl.gz` compressed. These commands verify the downloads before extracting the log and refuse to replace a different file. They never touch `.runs/`.
 
 ```powershell
 Push-Location evidence/night01
