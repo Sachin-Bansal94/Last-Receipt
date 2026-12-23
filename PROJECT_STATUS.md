@@ -1,5 +1,9 @@
 # Night Shift 2026 — Last Receipt approved
 
+**Phase 4 · Dec 23.** [Audited night01](docs/EVIDENCE_MANIFEST.md) at `73537121d6e87e30e20d9a55aaf36a90c0bd1fb5`: 27,647 passes, 497,583 matched receipts, zero controller resumes. Separate [supervised drill](docs/DEMO_RECORDING_GUIDE.md): 20 commits, 368 matched receipts, one automatic resume. Presentation work does not change the tested application. The large downloads are separate from the lightweight Git history. Final main gate, video, feedback and manual submission are tracked on the [current checklist](docs/SUBMISSION_CHECKLIST.md).
+
+## Historical milestones and planning notes (not current instructions)
+
 **Phase 3 · Dec 22.** Published main; both GitHub settings verified. The token-backed scanner found no remaining vulnerabilities after executable and action pinning. Its first new-code coverage verdict required additional tests. Use the latest CI artifact, not an older pass, to authorize the preflight. Automatic recovery and bounded desktop drills implemented. No unattended shift started.
 
 **Archived Phase 2 local build, Dec 22.** Core Windows execution, real Tirion handoff, Omega resume, controller interruption, deterministic verification, CI configuration, dashboard and reports implemented. 20 automated tests passed. Pilot reconciled 16/16 receipts. No seven-hour run, public push, Cloud result or submission yet. The original plan is preserved below; see [current architecture](docs/ARCHITECTURE.md), [evidence](docs/INTEGRATION_EVIDENCE.md), [verification](docs/TEST_RESULTS.md), [runbook](docs/OVERNIGHT_RUNBOOK.md) and [release checklist](docs/SUBMISSION_CHECKLIST.md).

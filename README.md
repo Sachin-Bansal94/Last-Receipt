@@ -1,10 +1,55 @@
 # Last Receipt
 
-**Your code passed CI. But will it survive a crash?**
+**A job restarted. Did it count anything twice?**
+
+An indexer saves a word, then dies before advancing its cursor. A retry can count the same word twice and still exit successfully. Last Receipt tests that gap while you sleep and leaves a decision for the morning.
+
+### Night 01 · December 22–23, 2026 IST
+
+| Question | Verified result |
+|---|---:|
+| How much work? | 27,647 / 27,647 experiments passed in 25,236 active seconds |
+| Did the output balance? | 497,583 expected · 497,583 observed |
+| Any exceptions? | 0 missing, duplicate, anomalous or inconclusive outcomes |
+| Did the controller restart? | 0 resumes · 82,950 Omega checkpoint callbacks |
+| Did the tested code clear SonarQube? | [PASS snapshot](evidence/night01/sonar.json) · [GitHub Actions](https://github.com/Sachin-Bansal94/Last-Receipt/actions/runs/51058492008) |
+
+**Morning decision:** review [one regression test](evidence/night01/regression.diff), not a source fix. Its [fresh replay passed](evidence/night01/regression-result.json). No changes were merged automatically.
+
+[Original morning report](evidence/night01/report.md) · [Hourly activity](evidence/night01/audit.json) · [Case 0](evidence/night01/cases/0/result.json) · [Audit and checksums](docs/EVIDENCE_MANIFEST.md) · [SonarQube](https://sonarcloud.io/project/overview?id=Sachin-Bansal94_Last-Receipt)
+
+**Downloads pending:** the full UTC log, all case results and the original inventory are separate from this checkout. [Compressed file checksums](evidence/night01/RELEASE.sha256) are available now.
+
+![Completed dashboard, night01](evidence/night01/index.png)
+
+## How it works
+
+```mermaid
+flowchart TD
+  A[Omega Scout via Tirion] --> B[Rank write boundaries]
+  B --> C[Uninterrupted control]
+  B --> D[Kill target and restart from files]
+  C --> E[Compare against independent expected output]
+  D --> E
+  E --> F[Persist result and Omega checkpoint]
+  F -->|Next case| B
+  F --> G[Examiner via Tirion]
+  G --> H[Repair via Tirion: propose test]
+  H --> I[Replay and report for human approval]
+  J[SonarQube revision snapshot] --> I
+```
+
+The model ranks boundaries once, not on each iteration. Deterministic tools cycle through them. Only three role responses were needed; 27,647 is the experiment count, not the number of model calls.
 
 Last Receipt interrupts a disposable publisher at a real write boundary, restarts it from persisted files, and checks the result against both an uninterrupted control and an independent oracle. A successful exit is not sufficient. An extra side effect, stale cursor or lost occurrence is a discrepancy.
 
 The included job indexes words in this repository's architecture document. The same occurrence can survive a restart without being published twice. This is a controlled local audit, not an incident monitor or a claim of general crash safety. [Use another publisher](docs/ADAPTER.md).
+
+## Read the handoff
+
+![Morning handoff derived from the audited run](evidence/night01/morning.png)
+
+Open [morning.html](evidence/night01/morning.html) locally after cloning. Compare the [original report screenshot](evidence/night01/report.png). The overnight run killed target processes, not its controller. The [separate supervised drill](docs/DEMO_RECORDING_GUIDE.md) demonstrates automatic controller replacement. Neither proves power-loss durability or safe retries against external services.
 
 ## Try it on Windows
 
@@ -25,11 +70,11 @@ node dist/cli.js replay local01 0
 
 ```powershell
 node probe.mjs live
-node dist/cli.js preflight check01
-Start-Process .runs\check01\report.html
+node dist/cli.js preflight judge01
+Start-Process .runs\judge01\report.html
 ```
 
-The probe kills its own worker, not the target, and restores an actual Omega checkpoint. Preflight runs three model-backed roles and four cases plus a declarative regression replay. `node dist/cli.js resume check01` resumes the same run or regenerates a finished report. Never edit pinned inputs mid-run. `npm run coverage` runs tests and emits LCOV. Node may flag its built-in SQLite API as experimental.
+The probe kills its own worker, not the target, and restores an actual Omega checkpoint. Preflight runs three model-backed roles and four cases plus a declarative regression replay. `node dist/cli.js resume judge01` resumes the same run or regenerates a finished report. Never edit pinned inputs mid-run. `npm run coverage` runs tests and emits LCOV. Node may flag its built-in SQLite API as experimental.
 
 ## Who does what
 

@@ -1,0 +1,7 @@
+# Sponsor feedback · adapt to the manual form
+
+**Tirion.** Using the same coding agent for implementation and bounded headless decisions was useful. We could deny tools and validate the response before running anything. Authentication needs to work in the actual launching terminal; an interactive session alone is not a readiness test. We had a stopped Scout preflight (`check02`) before a successful fresh check. That message alone does not prove a rate limit or authentication failure. Please expose machine-readable auth state, remaining request allowance, reset time and retryability without printing credentials. We budgeted three role requests for the shift, not one request per case.
+
+**Omega.** Named workflow steps and checkpoint callbacks made it possible to trace which work finished. A saved graph alone cannot tell us whether a local write already happened. We paired it with phase receipts, a supervisor and a separate model-request journal. An uncertain model dispatch is held rather than silently repeated. A runnable Windows example combining a custom CLI provider, durable checkpoints and a process kill between the external effect and the next save would shorten integration time.
+
+**Recovery evidence.** The overnight controller never failed. In a separate drill a fresh PID took over automatically, preserved the first result and next control hashes and completed 20 unique commits. This tests process recovery, not host reboot or provider-side exactly-once execution.
