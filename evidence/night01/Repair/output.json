@@ -1,0 +1,1 @@
+{"hash":"f182a3b68212ed2307dc8d416fe3e43948a226e888e5549e2f0b8afefce4aea1","value":"{\"title\":\"Concordance recovery after receipt at position 1\",\"plan\":{\"seed\":1009,\"size\":4,\"boundary\":\"after-receipt\",\"position\":1},\"assertion\":\"exactly-once\"}"}

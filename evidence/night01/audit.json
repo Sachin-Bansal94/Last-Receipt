@@ -1,0 +1,77 @@
+{
+  "total": 27647,
+  "expected": 497583,
+  "observed": 497583,
+  "missing": 0,
+  "duplicates": 0,
+  "passed": 27647,
+  "retries": 0,
+  "cp": 82950,
+  "commits": 27647,
+  "first": "2026-12-22T16:14:20.927Z",
+  "end": "2026-12-22T23:13:09.498Z",
+  "maxGap": 69785,
+  "maxCommitGap": 18917,
+  "backwards": 0,
+  "hours": {
+    "2026-12-22T16": 1724,
+    "2026-12-22T17": 2103,
+    "2026-12-22T18": 4174,
+    "2026-12-22T19": 4669,
+    "2026-12-22T20": 4651,
+    "2026-12-22T21": 4674,
+    "2026-12-22T22": 4645,
+    "2026-12-22T23": 1007
+  },
+  "activeMs": 25236197.1485,
+  "elapsedMs": 25235150,
+  "events": 331782,
+  "counts": {
+    "after-receipt": 6912,
+    "after-cursor": 6912,
+    "before-summary-rename": 6912,
+    "before-receipt": 6911
+  },
+  "sizes": 29,
+  "windows": 22667,
+  "files": 221200,
+  "inventorySHA256": "79cb44ee3dfa1502a4262984e3fae16c199de79f71da6b7e9df3471601229a3d",
+  "timing": [
+    {
+      "at": "2026-12-22T16:13:10.219Z",
+      "action": "Controller overnight PID 26988 • overnight • 73537121d6e87e30e20d9a55aaf36a90c0bd1fb5"
+    },
+    {
+      "at": "2026-12-22T16:13:10.244Z",
+      "action": "Omega Scout → Tirion; gate PASS (Sonar snapshot)"
+    },
+    {
+      "at": "2026-12-22T16:14:20.060Z",
+      "action": "Tirion → Omega Scout; response saved"
+    },
+    {
+      "at": "2026-12-22T23:13:09.510Z",
+      "action": "Omega Examiner → Tirion; gate PASS (Sonar snapshot)"
+    },
+    {
+      "at": "2026-12-22T23:13:28.566Z",
+      "action": "Tirion → Omega Examiner; response saved"
+    },
+    {
+      "at": "2026-12-22T23:13:28.568Z",
+      "action": "Omega Repair → Tirion; gate PASS (Sonar snapshot)"
+    },
+    {
+      "at": "2026-12-22T23:13:44.898Z",
+      "action": "Tirion → Omega Repair; response saved"
+    },
+    {
+      "at": "2026-12-22T23:13:45.362Z",
+      "action": "Regression #0: PASS on fresh replay; pending human approval"
+    },
+    {
+      "at": "2026-12-22T23:13:45.364Z",
+      "action": "Reconciled in tested scope · overnight"
+    }
+  ]
+}

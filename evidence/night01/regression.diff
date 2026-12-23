@@ -1,0 +1,15 @@
+diff --git a/regression.json b/regression.json
+new file mode 100644
+--- /dev/null
++++ b/regression.json
+@@ -0,0 +1,10 @@
++{
++  "title": "Concordance recovery after receipt at position 1",
++  "plan": {
++    "seed": 1009,
++    "size": 4,
++    "boundary": "after-receipt",
++    "position": 1
++  },
++  "assertion": "exactly-once"
++}

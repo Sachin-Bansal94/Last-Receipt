@@ -1,0 +1,1 @@
+{"hash":"6406df08fe82077254c990e275b7f049b37c2bafd3c76068fb2b3869dc67bce3","value":"{\"finding\":\"All 27,647 checks passed with zero anomalies; the Sonar snapshot passed. Regression check: resume after receipt at position 1 and compare token offsets, publication ledger, cursor, and frequency index against an uninterrupted run.\"}"}
